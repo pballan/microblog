@@ -6,14 +6,14 @@ import (
 	"github.com/gin-gonic/gin"
 
 	"microblog/internal/api"
-	"microblog/internal/repository"
-	"microblog/internal/storage/inmemory"
+	"microblog/internal/repository/inmemory"
+	"microblog/internal/services"
 )
 
 func main() {
 	// Initialize dependencies
 	storage := inmemory.NewInMemoryStorage()
-	service := repository.NewService(storage)
+	service := services.NewService(storage)
 	h := api.NewHandlers(service)
 
 	// Setup router with dependencies

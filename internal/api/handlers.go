@@ -6,25 +6,21 @@ import (
 	"github.com/gin-gonic/gin"
 
 	"microblog/internal/repository"
+	"microblog/internal/services"
 )
 
-// Handlers encapsula las dependencias para los manejadores HTTP.
 type Handlers struct {
-	service repository.Service
+	service services.Service
 }
 
-// NewHandlers crea una nueva instancia de Handlers.
-func NewHandlers(s repository.Service) *Handlers {
+func NewHandlers(s services.Service) *Handlers {
 	return &Handlers{service: s}
 }
 
-// getUserIDFromHeader extrae el ID de usuario del header.
-// Asumimos que el usuario siempre es válido.
 func getUserIDFromHeader(c *gin.Context) repository.UserID {
 	return repository.UserID(c.GetHeader("X-User-ID"))
 }
 
-// PostTweetHandler maneja la creación de un nuevo tweet.
 func (h *Handlers) PostTweetHandler(c *gin.Context) {
 	userID := getUserIDFromHeader(c)
 	if userID == "" {
@@ -50,7 +46,6 @@ func (h *Handlers) PostTweetHandler(c *gin.Context) {
 	c.JSON(http.StatusCreated, tweet)
 }
 
-// FollowUserHandler maneja la acción de seguir a un usuario.
 func (h *Handlers) FollowUserHandler(c *gin.Context) {
 	followerID := getUserIDFromHeader(c)
 	if followerID == "" {
@@ -72,7 +67,6 @@ func (h *Handlers) FollowUserHandler(c *gin.Context) {
 	c.Status(http.StatusNoContent)
 }
 
-// GetTimelineHandler maneja la obtención del timeline de un usuario.
 func (h *Handlers) GetTimelineHandler(c *gin.Context) {
 	userID := getUserIDFromHeader(c)
 	if userID == "" {

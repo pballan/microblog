@@ -1,6 +1,6 @@
 BINARY_NAME=microblog
 BIN_DIR=./bin
-MAIN_PACKAGE=./bin/microblog
+MAIN_PACKAGE=./
 
 .PHONY: all build run test clean tidy
 
