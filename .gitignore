@@ -1,0 +1,12 @@
+# Binaries
+/bin/
+/microblog
+
+# IDE settings
+.vscode/
+
+# Temporary files
+__debug_bin*
+
+# Local configuration
+.env

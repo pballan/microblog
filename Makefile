@@ -16,7 +16,7 @@ test:
 	go test -v ./...
 
 clean:
-	@if [ -f $(BIN_DIR)/$(BINARY_NAME) ]; then rm $(BIN_DIR)/$(BINARY_NAME); fi
+	@if [ -f $(BIN_DIR)/$(BINARY_NAME) ]; then rm $(BIN_DIR)/$(BINARY_NAME); fi; rm -rf __debug_bin*
 
 tidy:
 	@$(go mod tidy)
